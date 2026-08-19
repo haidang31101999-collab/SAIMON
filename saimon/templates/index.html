@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIMON</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #chat {
+            min-height: 300px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            overflow-y: auto;
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>SAIMON</h1>
+
+<div id="chat">
+    <p><b>SAIMON:</b> Xin chào! Tôi đang hoạt động local.</p>
+</div>
+
+<input id="message" placeholder="Nhập câu hỏi...">
+<button onclick="sendMessage()">Gửi</button>
+
+<script>
+async function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    chat.innerHTML += `<p><b>Bạn:</b> ${message}</p>`;
+    input.value = "";
+
+    chat.innerHTML += `<p><b>SAIMON:</b> Đang suy nghĩ...</p>`;
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: message
+        })
+    });
+
+    const data = await response.json();
+
+    chat.lastElementChild.innerHTML =
+        `<b>SAIMON:</b> ${data.reply}`;
+}
+</script>
+
+</body>
+</html>
+

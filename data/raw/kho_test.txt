@@ -1,0 +1,8 @@
+SAIMON là một AI local chạy trên máy tính.
+
+AI local có thể xử lý dữ liệu trực tiếp trên máy mà không nhất thiết phải gửi dữ liệu lên máy chủ bên ngoài.
+
+SAIMON sử dụng Qwen3.5-4B Q4_K_M làm mô hình ngôn ngữ và llama.cpp làm bộ máy chạy mô hình.
+
+Kho dữ liệu của SAIMON dùng để lưu các tài liệu mà AI có thể tìm kiếm và sử dụng khi trả lời.o
+
